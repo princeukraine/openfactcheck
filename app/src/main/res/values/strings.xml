@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">OpenFactCheck</string>
+    <string name="share_no_content">No text or image was shared. You can enter a claim to continue.</string>
+    <string name="share_image_only">Image received. Add a claim or context to continue.</string>
+    <string name="share_malformed">The shared item could not be read. Try sharing it again.</string>
+    <string name="share_unsupported">This share type is not supported. Share text or an image.</string>
 </resources>
