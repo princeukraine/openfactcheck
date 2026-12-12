@@ -4,4 +4,27 @@
     <string name="share_image_only">Image received. Add a claim or context to continue.</string>
     <string name="share_malformed">The shared item could not be read. Try sharing it again.</string>
     <string name="share_unsupported">This share type is not supported. Share text or an image.</string>
+    <string name="claim_input_label">Claim to check</string>
+    <string name="claim_input_hint">Enter a claim or paste text to fact-check</string>
+    <string name="check_this">Check this</string>
+    <string name="checking_claim">Checking sources...</string>
+    <string name="about_methodology">About / methodology</string>
+    <string name="methodology_title">About this fact-check</string>
+    <string name="verdict_supported">Supported</string>
+    <string name="verdict_contradicted">Contradicted</string>
+    <string name="verdict_partially_true">Partially true</string>
+    <string name="verdict_unverifiable">Unverifiable</string>
+    <string name="verdict_misleading">Misleading</string>
+    <string name="confidence_label">Confidence: %1$s</string>
+    <string name="confidence_high">High</string>
+    <string name="confidence_medium">Medium</string>
+    <string name="confidence_low">Low</string>
+    <string name="caveats_label">Caveats: %1$s</string>
+    <string name="sources_title">Sources</string>
+    <string name="error_empty_claim">Enter a claim to check.</string>
+    <string name="error_parse">The fact-check response could not be understood. Please try again.</string>
+    <string name="error_quota">The Gemini free-tier quota has been reached. Please try again later.</string>
+    <string name="error_invalid_key">The Gemini API key is invalid or not authorized. Check your key.</string>
+    <string name="error_no_network">Could not reach Gemini. Check your internet connection and try again.</string>
+    <string name="error_api">Gemini returned an error. Please try again later.</string>
 </resources>
