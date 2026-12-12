@@ -25,15 +25,16 @@ class GeminiRepositoryTest {
 
     @After
     fun tearDown() {
-        server.shutdown()
+        server.close()
     }
 
     @Test
     fun parsesSavedGroundedResponseAndBuildsExpectedRequest() {
         server.enqueue(
-            MockResponse()
-                .setHeader("Content-Type", "application/json")
-                .setBody(fixture("gemini-grounded-response.json")),
+            MockResponse.Builder()
+                .addHeader("Content-Type", "application/json")
+                .body(fixture("gemini-grounded-response.json"))
+                .build(),
         )
 
         val result = repository().checkClaim("The example claim is supported.")
@@ -48,7 +49,7 @@ class GeminiRepositoryTest {
             "/v1beta/models/gemini-3.8-flash:generateContent?key=offline-test-key",
             request.url.encodedPath + "?" + request.url.encodedQuery,
         )
-        val body = Json.parseToJsonElement(request.body.readUtf8()).jsonObject
+        val body = Json.parseToJsonElement(request.body!!.utf8()).jsonObject
         assertEquals(
             "The example claim is supported.",
             body["contents"]!!.jsonArray[0].jsonObject["parts"]!!
@@ -88,11 +89,12 @@ class GeminiRepositoryTest {
     @Test
     fun mapsMalformedFactCheckJsonToParseException() {
         server.enqueue(
-            MockResponse()
-                .setHeader("Content-Type", "application/json")
-                .setBody(
+            MockResponse.Builder()
+                .addHeader("Content-Type", "application/json")
+                .body(
                     """{"candidates":[{"content":{"parts":[{"text":"not JSON"}]}}]}""",
-                ),
+                )
+                .build(),
         )
 
         assertThrows(FactCheckParseException::class.java) {
@@ -111,10 +113,11 @@ class GeminiRepositoryTest {
             .readText()
 
     private fun apiError(code: Int, status: String, message: String) =
-        MockResponse()
-            .setResponseCode(code)
-            .setHeader("Content-Type", "application/json")
-            .setBody(
+        MockResponse.Builder()
+            .code(code)
+            .addHeader("Content-Type", "application/json")
+            .body(
                 """{"error":{"code":$code,"status":"$status","message":"$message"}}""",
             )
+            .build()
 }
