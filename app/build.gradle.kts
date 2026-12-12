@@ -20,7 +20,9 @@ val geminiApiKey = localProperties.getProperty("geminiApiKey", "")
 
 android {
     namespace = "com.openfactcheck.app"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.openfactcheck.app"
