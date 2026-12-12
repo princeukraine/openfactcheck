@@ -56,7 +56,7 @@ class GeminiRepository(
 
         val responseBody = try {
             httpClient.newCall(request).execute().use { response ->
-                val body = response.body?.string().orEmpty()
+                val body = response.body.string()
                 if (!response.isSuccessful) {
                     val message = decodeApiErrorMessage(body)
                     when (response.code) {
