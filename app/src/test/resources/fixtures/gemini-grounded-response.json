@@ -1,0 +1,30 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"verdict\":\"Supported\",\"confidence\":\"high\",\"summary\":\"The claim is supported by official records and corroborating reporting. The available evidence is consistent across the cited sources.\",\"caveats\":\"Newly published records could change this assessment.\",\"sources\":[{\"title\":\"Official report\",\"url\":\"https://example.gov/report\",\"publisher\":\"Example Government\",\"date\":\"2026-01-15\"}]}"
+          }
+        ],
+        "role": "model"
+      },
+      "groundingMetadata": {
+        "groundingChunks": [
+          {
+            "web": {
+              "uri": "https://news.example.org/coverage",
+              "title": "Independent coverage"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://example.gov/report",
+              "title": "Official report"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
