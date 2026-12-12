@@ -6,13 +6,10 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.openfactcheck.app.ui.FactCheckScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,13 +18,11 @@ class MainActivity : ComponentActivity() {
         val shareMessage = intent.getStringExtra(EXTRA_SHARE_MESSAGE)
         setContent {
             MaterialTheme {
-                Surface {
-                    Column(modifier = Modifier.padding(24.dp)) {
-                        Text(getString(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
-                        shareMessage?.let { Text(it, modifier = Modifier.padding(top = 12.dp)) }
-                        sharedText?.let { Text(it, modifier = Modifier.padding(top = 12.dp)) }
-                    }
+                val factCheckViewModel: FactCheckViewModel = viewModel()
+                LaunchedEffect(factCheckViewModel) {
+                    factCheckViewModel.initialize(sharedText, shareMessage)
                 }
+                FactCheckScreen(factCheckViewModel)
             }
         }
     }
